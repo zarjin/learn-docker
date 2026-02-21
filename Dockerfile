@@ -1,6 +1,8 @@
-FROM node:latest
+FROM ubuntu
 COPY . /home/app
 WORKDIR /home/app
+RUN apt update
+RUN apt install -y nodejs
+RUN apt install -y npm
 RUN npm install
-EXPOSE 3000
-CMD ["npm", "run", "dev"]
+ENTRYPOINT ["npm", "run", "dev"]
